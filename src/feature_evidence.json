@@ -1,0 +1,158 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-public-marketing-website-for-an-online-teacher-that-clearly-presents-1-languages-taught-hindi-kannada-english-2-subjects-taught-and-3-how-to-contact-book-a-class",
+      "featureTitle": "Create a public marketing website for an online teacher that clearly presents: (1) languages taught (Hindi, Kannada, English), (2) subjects taught, and (3) how to contact/book a class.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/SiteFooter.tsx",
+        "frontend/src/components/SiteHeader.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-core-content-sections-pages-with-editable-structured-data-in-the-frontend-no-hard-to-find-scattered-text-hero-about-the-teacher-languages-offered-subjects-offered-teaching-approach-and-faq",
+      "featureTitle": "Implement core content sections/pages with editable, structured data in the frontend (no hard-to-find scattered text): Hero, About the Teacher, Languages Offered, Subjects Offered, Teaching Approach, and FAQ.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/sections/AboutSection.tsx",
+        "frontend/src/components/sections/ApproachSection.tsx",
+        "frontend/src/components/sections/FaqSection.tsx",
+        "frontend/src/components/sections/HeroSection.tsx",
+        "frontend/src/components/sections/LanguagesSection.tsx",
+        "frontend/src/components/sections/SubjectsSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-responsive-design-that-works-well-on-mobile-tablet-and-desktop-including-accessible-typography-spacing-and-form-controls",
+      "featureTitle": "Add a responsive design that works well on mobile, tablet, and desktop, including accessible typography, spacing, and form controls.",
+      "files": [
+        "frontend/src/components/ContactForm.tsx",
+        "frontend/src/components/SiteHeader.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-contact-book-a-class-form-that-collects-name-email-preferred-language-subject-message-and-optional-preferred-time-validate-inputs-and-show-submission-success-failure-states",
+      "featureTitle": "Add a Contact / Book a Class form that collects: name, email, preferred language, subject, message, and optional preferred time; validate inputs and show submission success/failure states.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ContactForm.tsx",
+        "frontend/src/components/sections/ContactSection.tsx",
+        "frontend/src/hooks/useSubmitBookingRequest.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-simple-teacher-profile-configuration-model-on-the-backend-name-short-bio-languages-list-subjects-list-and-display-it-on-the-site-so-the-content-can-be-updated-without-changing-frontend-code",
+      "featureTitle": "Add a simple “Teacher Profile” configuration model on the backend (name, short bio, languages list, subjects list) and display it on the site so the content can be updated without changing frontend code.",
+      "files": [
+        "frontend/src/components/sections/AboutSection.tsx",
+        "frontend/src/components/sections/LanguagesSection.tsx",
+        "frontend/src/components/sections/SubjectsSection.tsx",
+        "frontend/src/content/teacherProfileFallback.ts",
+        "frontend/src/hooks/useTeacherProfile.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-establish-a-distinct-consistent-visual-theme-appropriate-for-an-online-teacher-brand-avoid-blue-purple-warm-academic-style-using-neutral-earth-tones-clear-typography-hierarchy-and-card-based-sections",
+      "featureTitle": "Establish a distinct, consistent visual theme appropriate for an online teacher brand (avoid blue/purple): warm, academic style using neutral/earth tones, clear typography hierarchy, and card-based sections.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-static-generated-brand-assets-to-the-frontend-and-use-them-in-the-ui-logo-and-a-hero-illustration-from-local-static-files-not-served-through-the-backend",
+      "featureTitle": "Add static generated brand assets to the frontend and use them in the UI (logo and a hero illustration) from local static files (not served through the backend).",
+      "files": [
+        "frontend/src/components/SiteFooter.tsx",
+        "frontend/src/components/SiteHeader.tsx",
+        "frontend/src/components/sections/HeroSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Online teacher marketing website (multi-language, multi-subject) — frontend",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a public marketing website with clear languages, subjects, and a contact/booking CTA plus coherent navigation.",
+      "acceptanceCriteria": [
+        "Site has a coherent navigation/header that links to key sections/pages (e.g., Home, Subjects, Languages, About, Contact).",
+        "Home page clearly states the teacher offers online classes, and explicitly lists Hindi, Kannada, and English.",
+        "There is a clear call-to-action leading to a contact/booking form."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main marketing page layout (single-page sections and anchor navigation wiring): Hero, About, Languages, Subjects, Approach, FAQ, Contact/Book a Class; ensure the header navigation links scroll to the correct sections and the Hero includes a clear CTA button that jumps to the contact form."
+        },
+        {
+          "path": "frontend/src/components/SiteHeader.tsx",
+          "operation": "create",
+          "description": "Add a responsive header with navigation links to key sections (Home/Hero, About, Languages, Subjects, FAQ, Contact) and a prominent CTA button; use shadcn-ui components (e.g., Button) for consistent interactions. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SiteFooter.tsx",
+          "operation": "create",
+          "description": "Add a footer with contact prompt and repeat of key navigation anchors; use shadcn-ui components where appropriate (e.g., Button/Link styling). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement all core content sections using structured, easy-to-edit frontend data (English copy) for hero/about/languages/subjects/approach/FAQ.",
+      "acceptanceCriteria": [
+        "Each section exists and is reachable via navigation or on-page anchors.",
+        "Languages section includes Hindi, Kannada, and English as distinct items.",
+        "Subjects section supports multiple subjects as distinct items (not a single paragraph).",
+        "All user-facing copy is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/marketingContent.ts",
+          "operation": "create",
+          "description": "Create a structured, editable content model (English copy) for Hero, About the Teacher, Languages Offered (distinct list incl. Hindi/Kannada/English), Subjects Offered (distinct list), Teaching Approach, and FAQ (list of Q/A) so user-facing text is centralized and not scattered."
+        },
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "create",
+          "description": "Implement the Hero section rendering from the structured content model (title/subtitle/highlights) and include a CTA that scrolls to Contact; use shadcn-ui components (e.g., Button, Card) for consistent layout and callouts. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/AboutSection.tsx",
+          "operation": "create",
+          "description": "Implement the About section rendering from the structured content model and/or backend teacher profile (when available); use shadcn-ui Card for readable, consistent presentation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/LanguagesSection.tsx",
+          "operation": "create",
+          "description": "Implement the Languages Offered section as distinct items/cards (must include Hindi, Kannada, English) using structured content data and/or backend teacher profile; use shadcn-ui Card/badges-style composition for consistent items. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/SubjectsSection.tsx",
+          "operation": "create",
+          "description": "Implement the Subjects Offered section as distinct items/cards (multiple entries) using structured content data and/or backend teacher profile; use shadcn-ui Card for consistent list presentation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/ApproachSection.tsx",
+          "operation": "create",
+          "description": "Implement the Teaching Approach section from structured content data with clear headings and readable typography; use shadcn-ui Card where appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/FaqSection.tsx",
+          "operation": "create",
+          "description": "Implement the FAQ section from structured content data; use shadcn-ui Accordion to provide accessible expand/collapse interactions. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire all section components into the page in a clear order and ensure each section has an id that matches header navigation anchors."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Make the site responsive and accessible with consistent spacing, typography hierarchy, and usable form controls across breakpoints.",
+      "acceptanceCriteria": [
+        "Layouts adapt without horizontal scrolling on common viewport widths (mobile to desktop).",
+        "Buttons/links have clear hover/focus states.",
+        "Contact form fields are usable on mobile (appropriate spacing and input types)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global typography defaults, spacing rhythm, and accessible focus-visible styles; set a warm academic theme via CSS variables used by Tailwind/shadcn tokens (ensure primary accents are non-blue/purple) and ensure readable line lengths and heading hierarchy."
+        },
+        {
+          "path": "frontend/src/components/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Ensure the header navigation is responsive (e.g., collapses appropriately on mobile) and that links/buttons have visible hover/focus states; use shadcn-ui components for consistent focus/disabled styles. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ContactForm.tsx",
+          "operation": "create",
+          "description": "Implement responsive form layout (stack on mobile, comfortable spacing), proper labels, and input types (email/time/text); use shadcn-ui form controls (Input, Textarea, Select, Button) to ensure consistent sizing and focus rings. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add a Contact/Book a Class form with required fields, validation, and success/failure submission states.",
+      "acceptanceCriteria": [
+        "Form prevents submission when required fields are missing/invalid (at minimum: name, email, message).",
+        "Preferred language field includes Hindi, Kannada, and English options.",
+        "On successful submit, user sees a confirmation message and the form resets (or clearly indicates it was sent).",
+        "On failure, user sees a readable error message and can retry."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ContactForm.tsx",
+          "operation": "create",
+          "description": "Build the Contact/Book a Class form UI (name, email, preferred language, subject, message, optional preferred time) with client-side validation and clear success/failure states; preferred language must include Hindi/Kannada/English; use shadcn-ui Input/Textarea/Select/Button for consistent controls. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSubmitBookingRequest.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook that submits booking requests via the backend actor (submitBookingRequest) and exposes loading/error/success state for the form UI."
+        },
+        {
+          "path": "frontend/src/components/sections/ContactSection.tsx",
+          "operation": "create",
+          "description": "Create a Contact section wrapper that renders the ContactForm, includes a clear heading and short guidance text (English), and provides an anchor id used by the header CTA."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the ContactSection into the main page and ensure Hero/header CTAs scroll to the Contact section anchor."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Fetch and display teacher profile data from the backend (name/bio/languages/subjects) with safe placeholders if not configured.",
+      "acceptanceCriteria": [
+        "Backend exposes a query method to fetch teacher profile data.",
+        "Frontend reads profile data and renders it (at least name/bio, languages, subjects).",
+        "If backend profile is not yet configured, frontend shows sensible placeholders without breaking."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useTeacherProfile.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that reads teacher profile data from the backend actor (getTeacherProfile) and normalizes it for UI consumption (including safe fallback handling if data is missing/unavailable)."
+        },
+        {
+          "path": "frontend/src/content/teacherProfileFallback.ts",
+          "operation": "create",
+          "description": "Add frontend placeholders/fallback values (English) for teacher name, short bio, languages, and subjects to display if the backend profile is not configured or fails to load."
+        },
+        {
+          "path": "frontend/src/components/sections/AboutSection.tsx",
+          "operation": "modify",
+          "description": "Update About section to render teacher name and bio from useTeacherProfile, falling back to teacherProfileFallback when needed; keep copy in English and avoid UI breakage during loading/error."
+        },
+        {
+          "path": "frontend/src/components/sections/LanguagesSection.tsx",
+          "operation": "modify",
+          "description": "Update Languages section to prefer backend languages list (useTeacherProfile) and fall back to structured content/fallback; ensure Hindi/Kannada/English remain represented as distinct items."
+        },
+        {
+          "path": "frontend/src/components/sections/SubjectsSection.tsx",
+          "operation": "modify",
+          "description": "Update Subjects section to prefer backend subjects list (useTeacherProfile) and fall back to structured content/fallback; ensure subjects remain distinct items."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a consistent warm, academic visual theme (non-blue/purple accents) with clear typography hierarchy and card-based sections.",
+      "acceptanceCriteria": [
+        "A single consistent color palette and typography scale is applied across pages/sections.",
+        "UI components (cards, buttons, headings) follow the same design system throughout.",
+        "Theme uses non-blue/purple primary accents (e.g., terracotta/forest/cream tones)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Set warm/neutral/earth-tone CSS variables for the app theme (primary/secondary/accent/background/foreground) to drive Tailwind/shadcn tokens; define heading scale and consistent section spacing; ensure primary accents avoid blue/purple."
+        },
+        {
+          "path": "frontend/src/components/sections/SectionShell.tsx",
+          "operation": "create",
+          "description": "Create a reusable section wrapper component that enforces consistent spacing, max width, heading styles, and optional card-based inner layout; use shadcn-ui Card where appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Adopt the SectionShell across sections (Hero/About/Languages/Subjects/Approach/FAQ/Contact) so the full page uses one consistent design system (cards, headings, buttons)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add and wire static generated brand assets (logo + hero illustration) from local frontend public files.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the frontend.",
+        "Logo is displayed in the site header and/or footer.",
+        "Hero illustration is displayed on the home page hero section."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/teacher-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo asset as a static public file at the exact path frontend/public/assets/generated/teacher-logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/teacher-hero.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated hero illustration asset as a static public file at the exact path frontend/public/assets/generated/teacher-hero.dim_1600x900.png."
+        },
+        {
+          "path": "frontend/src/components/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Render the brand logo image from frontend/public/assets/generated/teacher-logo.dim_512x512.png in the header (with meaningful alt text) and ensure it scales responsively."
+        },
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Render the hero illustration image from frontend/public/assets/generated/teacher-hero.dim_1600x900.png within the hero section (with meaningful alt text) and ensure responsive layout (image and text stack on smaller screens)."
+        },
+        {
+          "path": "frontend/src/components/SiteFooter.tsx",
+          "operation": "modify",
+          "description": "Optionally repeat the logo from frontend/public/assets/generated/teacher-logo.dim_512x512.png in the footer for brand consistency and to satisfy logo visibility across the site."
+        }
+      ]
+    }
+  ]
+}

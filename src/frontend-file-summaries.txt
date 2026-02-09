@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component that renders the complete single-page website with header, all content sections (hero, about, languages, subjects, approach, FAQ, contact), footer, and toast notifications.",
+  "frontend/src/index.css": "Global styles with warm academic color palette using OKLCH (terracotta/cream/forest tones), typography hierarchy, and accessibility features for light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom font families, extended color tokens, border radius, box shadows, and animation keyframes for the academic theme.",
+  "frontend/src/components/SiteHeader.tsx": "Responsive sticky header with logo, navigation menu (desktop and mobile), and CTA button that scrolls to sections using smooth scroll behavior.",
+  "frontend/src/components/SiteFooter.tsx": "Footer component with brand logo, quick navigation links, contact CTA, and attribution with caffeine.ai link.",
+  "frontend/src/components/sections/HeroSection.tsx": "Hero section with headline, description, feature highlights (languages/subjects/personalized learning), CTA buttons, and hero illustration image.",
+  "frontend/src/components/sections/AboutSection.tsx": "About section that displays teacher profile (name and bio) from backend with loading skeleton fallback.",
+  "frontend/src/components/sections/LanguagesSection.tsx": "Languages section displaying Hindi, Kannada, and English as distinct cards with icons and descriptions, fetched from backend teacher profile.",
+  "frontend/src/components/sections/SubjectsSection.tsx": "Subjects section showing multiple subjects as individual cards with icons, fetched from backend teacher profile with fallback support.",
+  "frontend/src/components/sections/ApproachSection.tsx": "Teaching approach section with four key methodology cards (personalized learning, interactive sessions, flexible scheduling, progress tracking).",
+  "frontend/src/components/sections/FaqSection.tsx": "FAQ section using accordion component with six common questions and answers about online teaching services.",
+  "frontend/src/components/sections/ContactSection.tsx": "Contact section wrapper that renders the booking form with heading and introductory text.",
+  "frontend/src/components/ContactForm.tsx": "Complete booking form with validation, fields for name/email/language/subject/message/time, success state, and backend submission via React Query mutation.",
+  "frontend/src/hooks/useQueries.ts": "React Query hook for fetching teacher profile data from the backend actor.",
+  "frontend/src/hooks/useTeacherProfile.ts": "Custom hook that wraps useGetTeacherProfile and provides fallback data when backend data is unavailable.",
+  "frontend/src/hooks/useSubmitBookingRequest.ts": "React Query mutation hook for submitting booking requests to the backend with cache invalidation.",
+  "frontend/src/content/teacherProfileFallback.ts": "Fallback teacher profile data (name, bio, languages, subjects) used when backend profile is not configured or loading."
+}

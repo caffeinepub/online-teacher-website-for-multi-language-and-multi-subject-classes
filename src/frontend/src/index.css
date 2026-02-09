@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        /* Warm academic palette - terracotta, cream, forest */
+        --background: 0.98 0.01 60;
+        --foreground: 0.25 0.02 40;
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.02 40;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.02 40;
+        --primary: 0.55 0.15 35;
+        --primary-foreground: 0.98 0.01 60;
+        --secondary: 0.92 0.02 80;
+        --secondary-foreground: 0.25 0.02 40;
+        --muted: 0.95 0.01 60;
+        --muted-foreground: 0.50 0.02 40;
+        --accent: 0.45 0.12 140;
+        --accent-foreground: 0.98 0.01 60;
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0.01 60;
+        --border: 0.88 0.02 60;
+        --input: 0.88 0.02 60;
+        --ring: 0.55 0.15 35;
+        --chart-1: 0.55 0.15 35;
+        --chart-2: 0.45 0.12 140;
+        --chart-3: 0.65 0.18 50;
+        --chart-4: 0.50 0.10 180;
+        --chart-5: 0.60 0.14 90;
+    }
+
+    .dark {
+        --background: 0.18 0.02 40;
+        --foreground: 0.95 0.01 60;
+        --card: 0.22 0.02 40;
+        --card-foreground: 0.95 0.01 60;
+        --popover: 0.22 0.02 40;
+        --popover-foreground: 0.95 0.01 60;
+        --primary: 0.65 0.15 40;
+        --primary-foreground: 0.18 0.02 40;
+        --secondary: 0.28 0.02 40;
+        --secondary-foreground: 0.95 0.01 60;
+        --muted: 0.28 0.02 40;
+        --muted-foreground: 0.65 0.02 60;
+        --accent: 0.50 0.12 140;
+        --accent-foreground: 0.95 0.01 60;
+        --destructive: 0.60 0.22 25;
+        --destructive-foreground: 0.95 0.01 60;
+        --border: 0.32 0.02 40;
+        --input: 0.32 0.02 40;
+        --ring: 0.65 0.15 40;
+        --chart-1: 0.65 0.15 40;
+        --chart-2: 0.55 0.12 140;
+        --chart-3: 0.70 0.18 50;
+        --chart-4: 0.60 0.10 180;
+        --chart-5: 0.65 0.14 90;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-semibold tracking-tight;
+    }
+
+    h1 {
+        @apply text-4xl md:text-5xl lg:text-6xl;
+    }
+
+    h2 {
+        @apply text-3xl md:text-4xl lg:text-5xl;
+    }
+
+    h3 {
+        @apply text-2xl md:text-3xl;
+    }
+
+    h4 {
+        @apply text-xl md:text-2xl;
+    }
+
+    p {
+        @apply leading-7;
+    }
+
+    /* Focus visible styles for accessibility */
+    *:focus-visible {
+        @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+    }
+
+    /* Smooth scroll behavior */
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}

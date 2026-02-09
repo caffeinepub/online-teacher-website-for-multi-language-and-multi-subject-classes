@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Website project for an online teacher offering multiple languages (Hindi, Kannada, English) and multiple subjects.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal academic logo mark (teacher-logo.dim_512x512.png)\n- Warm-toned hero illustration featuring books/languages/online learning motif (teacher-hero.dim_1600x900.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-public-marketing-website-for-an-online-teacher-that-clearly-presents-1-languages-taught-hindi-kannada-english-2-subjects-taught-and-3-how-to-contact-book-a-class",
+      "title": "Create a public marketing website for an online teacher that clearly presents: (1) languages taught (Hindi, Kannada, English), (2) subjects taught, and (3) how to contact/book a class.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-core-content-sections-pages-with-editable-structured-data-in-the-frontend-no-hard-to-find-scattered-text-hero-about-the-teacher-languages-offered-subjects-offered-teaching-approach-and-faq",
+      "title": "Implement core content sections/pages with editable, structured data in the frontend (no hard-to-find scattered text): Hero, About the Teacher, Languages Offered, Subjects Offered, Teaching Approach, and FAQ.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-responsive-design-that-works-well-on-mobile-tablet-and-desktop-including-accessible-typography-spacing-and-form-controls",
+      "title": "Add a responsive design that works well on mobile, tablet, and desktop, including accessible typography, spacing, and form controls.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-book-a-class-form-that-collects-name-email-preferred-language-subject-message-and-optional-preferred-time-validate-inputs-and-show-submission-success-failure-states",
+      "title": "Add a Contact / Book a Class form that collects: name, email, preferred language, subject, message, and optional preferred time; validate inputs and show submission success/failure states.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-teacher-profile-configuration-model-on-the-backend-name-short-bio-languages-list-subjects-list-and-display-it-on-the-site-so-the-content-can-be-updated-without-changing-frontend-code",
+      "title": "Add a simple “Teacher Profile” configuration model on the backend (name, short bio, languages list, subjects list) and display it on the site so the content can be updated without changing frontend code.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-establish-a-distinct-consistent-visual-theme-appropriate-for-an-online-teacher-brand-avoid-blue-purple-warm-academic-style-using-neutral-earth-tones-clear-typography-hierarchy-and-card-based-sections",
+      "title": "Establish a distinct, consistent visual theme appropriate for an online teacher brand (avoid blue/purple): warm, academic style using neutral/earth tones, clear typography hierarchy, and card-based sections.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-static-generated-brand-assets-to-the-frontend-and-use-them-in-the-ui-logo-and-a-hero-illustration-from-local-static-files-not-served-through-the-backend",
+      "title": "Add static generated brand assets to the frontend and use them in the UI (logo and a hero illustration) from local static files (not served through the backend).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a teacher website for offering online classes in multiple languages (Hindi, Kannada, English) and multiple subjects.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Backend: store contact/booking inquiries in the Motoko canister with timestamps and provide query endpoints to list inquiries (for later admin use).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Online teacher website for multi-language and multi-subject classes",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

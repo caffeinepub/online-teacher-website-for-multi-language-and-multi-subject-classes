@@ -1,0 +1,151 @@
+{
+  "kind": "build_request",
+  "title": "Online teacher website for multi-language and multi-subject classes",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a public marketing website for an online teacher that clearly presents: (1) languages taught (Hindi, Kannada, English), (2) subjects taught, and (3) how to contact/book a class.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I am teacher and I teach multiple languages like hindi kannada english and I teach multiple subjects online so can u make website related to this"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Site has a coherent navigation/header that links to key sections/pages (e.g., Home, Subjects, Languages, About, Contact).",
+        "Home page clearly states the teacher offers online classes, and explicitly lists Hindi, Kannada, and English.",
+        "There is a clear call-to-action leading to a contact/booking form."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement core content sections/pages with editable, structured data in the frontend (no hard-to-find scattered text): Hero, About the Teacher, Languages Offered, Subjects Offered, Teaching Approach, and FAQ.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each section exists and is reachable via navigation or on-page anchors.",
+        "Languages section includes Hindi, Kannada, and English as distinct items.",
+        "Subjects section supports multiple subjects as distinct items (not a single paragraph).",
+        "All user-facing copy is in English."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a responsive design that works well on mobile, tablet, and desktop, including accessible typography, spacing, and form controls.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Layouts adapt without horizontal scrolling on common viewport widths (mobile to desktop).",
+        "Buttons/links have clear hover/focus states.",
+        "Contact form fields are usable on mobile (appropriate spacing and input types)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a Contact / Book a Class form that collects: name, email, preferred language, subject, message, and optional preferred time; validate inputs and show submission success/failure states.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form prevents submission when required fields are missing/invalid (at minimum: name, email, message).",
+        "Preferred language field includes Hindi, Kannada, and English options.",
+        "On successful submit, user sees a confirmation message and the form resets (or clearly indicates it was sent).",
+        "On failure, user sees a readable error message and can retry."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Backend: store contact/booking inquiries in the Motoko canister with timestamps and provide query endpoints to list inquiries (for later admin use).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Submitting the contact form creates a persisted inquiry record in the canister.",
+        "Each inquiry includes: id, createdAt timestamp, name, email, preferredLanguage, subject, message, and optional preferredTime.",
+        "A query method returns inquiries in reverse chronological order."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a simple “Teacher Profile” configuration model on the backend (name, short bio, languages list, subjects list) and display it on the site so the content can be updated without changing frontend code.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes a query method to fetch teacher profile data.",
+        "Frontend reads profile data and renders it (at least name/bio, languages, subjects).",
+        "If backend profile is not yet configured, frontend shows sensible placeholders without breaking."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Establish a distinct, consistent visual theme appropriate for an online teacher brand (avoid blue/purple): warm, academic style using neutral/earth tones, clear typography hierarchy, and card-based sections.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A single consistent color palette and typography scale is applied across pages/sections.",
+        "UI components (cards, buttons, headings) follow the same design system throughout.",
+        "Theme uses non-blue/purple primary accents (e.g., terracotta/forest/cream tones)."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add static generated brand assets to the frontend and use them in the UI (logo and a hero illustration) from local static files (not served through the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the frontend.",
+        "Logo is displayed in the site header and/or footer.",
+        "Hero illustration is displayed on the home page hero section."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in backend/main.mo).",
+    "Do not edit any frontend files under immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui (compose these components instead).",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Implementing live video classes or real-time chat.",
+    "Adding third-party authentication providers (only Internet Identity is supported, but not required for this build).",
+    "Payments/subscriptions or Stripe checkout.",
+    "External databases or non-Motoko backend services.",
+    "Social media API integrations."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal academic logo mark (teacher-logo.dim_512x512.png)",
+      "Warm-toned hero illustration featuring books/languages/online learning motif (teacher-hero.dim_1600x900.png)"
+    ],
+    "edits": []
+  }
+}

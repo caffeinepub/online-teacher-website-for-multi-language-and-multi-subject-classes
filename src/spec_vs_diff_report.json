@@ -1,0 +1,88 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T06:16:47.633Z",
+  "summary": "Implements a single-page marketing site with warm theme, navigation, sections (Hero/About/Languages/Subjects/Approach/FAQ/Contact), and a booking/contact form wired to a Motoko backend. However, backend inquiry storage/listing does not meet the specified data model (missing id/createdAt, no reverse-chronological ordering), and some requested “structured, editable frontend content” is still hardcoded within components. Diff also adds unrequested authorization/user-profile infrastructure and touches/introduces files in paths marked immutable by the BuildRequest constraints.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Implement core content sections/pages with editable, structured data in the frontend (Hero, About, Languages, Subjects, Teaching Approach, FAQ) with no hard-to-find scattered text.",
+      "reason": "Some section content (Teaching Approach and FAQ) is hardcoded directly inside the section components rather than being centralized into a clearly editable/structured frontend content model/file(s).",
+      "evidence": [
+        "frontend/src/components/sections/ApproachSection.tsx",
+        "frontend/src/components/sections/FaqSection.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Store inquiries with timestamps and provide a query endpoint to list inquiries in reverse chronological order, with each inquiry including: id, createdAt, name, email, preferredLanguage, subject, message, optional preferredTime.",
+      "reason": "Backend BookingRequest type lacks explicit fields for id and createdAt (uses `timestamp`), and `listBookingRequests()` returns `bookingRequests.values().toArray()` with no evidence of reverse-chronological sorting.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Authorization/access-control system with admin/user permissions and secret-token initialization, plus admin-only booking request listing.",
+      "reason": "BuildRequest does not ask for role-based authorization, admin tokens, or user permissions—only storing inquiries and exposing query endpoints (no auth requirements were specified).",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "User profile management endpoints (get/save user profiles) in the backend.",
+      "reason": "BuildRequest does not request user profile features; it only requests teacher profile and booking/contact inquiries.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Footer includes external “caffeine.ai” attribution link.",
+      "reason": "Not requested in BuildRequest marketing requirements and introduces additional external branding/linking.",
+      "evidence": [
+        "frontend/src/components/SiteFooter.tsx"
+      ]
+    },
+    {
+      "description": "Introduces/changes files under paths marked immutable by the BuildRequest constraints (e.g., `frontend/src/hooks/useActor.ts`, `frontend/src/hooks/useInternetIdentity.ts`, `frontend/src/main.tsx`).",
+      "reason": "Constraints explicitly say not to edit frontend files under those immutable paths; diff shows these paths as added/changed artifacts.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/main.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ContactForm.tsx",
+    "frontend/src/components/SiteFooter.tsx",
+    "frontend/src/components/SiteHeader.tsx",
+    "frontend/src/components/sections/AboutSection.tsx",
+    "frontend/src/components/sections/ApproachSection.tsx",
+    "frontend/src/components/sections/ContactSection.tsx",
+    "frontend/src/components/sections/FaqSection.tsx",
+    "frontend/src/components/sections/HeroSection.tsx",
+    "frontend/src/components/sections/LanguagesSection.tsx",
+    "frontend/src/components/sections/SubjectsSection.tsx",
+    "frontend/src/content/teacherProfileFallback.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useSubmitBookingRequest.ts",
+    "frontend/src/hooks/useTeacherProfile.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
